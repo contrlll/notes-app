@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Заметки</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📝 Заметки</h1>
+            <div class="search">
+                <input type="text" id="searchInput" placeholder="Поиск заметок..." oninput="renderNotes()">
+            </div>
+        </header>
+        <main>
+            <aside class="sidebar">
+                <button class="btn btn-primary" onclick="showEditor()">➕ Новая заметка</button>
+                <div class="tags">
+                    <span class="tag active" data-tag="all" onclick="filterByTag('all', this)">Все</span>
+                    <span class="tag" data-tag="работа" onclick="filterByTag('работа', this)">Работа</span>
+                    <span class="tag" data-tag="учёба" onclick="filterByTag('учёба', this)">Учёба</span>
+                    <span class="tag" data-tag="личное" onclick="filterByTag('личное', this)">Личное</span>
+                    <span class="tag" data-tag="идеи" onclick="filterByTag('идеи', this)">Идеи</span>
+                </div>
+            </aside>
+            <section class="notes-grid" id="notesGrid"></section>
+        </main>
+    </div>
+
+    <div class="modal" id="editorModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="editorTitle">Новая заметка</h2>
+                <button class="btn-close" onclick="closeEditor()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="text" id="noteTitle" placeholder="Название заметки">
+                <textarea id="noteContent" placeholder="Текст заметки..."></textarea>
+                <div class="tag-select">
+                    <label>Тег:</label>
+                    <select id="noteTag">
+                        <option value="личное">Личное</option>
+                        <option value="работа">Работа</option>
+                        <option value="учёба">Учёба</option>
+                        <option value="идеи">Идеи</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeEditor()">Отмена</button>
+                <button class="btn btn-primary" onclick="saveNote()">Сохранить</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
